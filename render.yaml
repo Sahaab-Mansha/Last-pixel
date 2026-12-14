@@ -1,0 +1,18 @@
+# Render Blueprint: the multiplayer WebSocket server (server/index.js).
+# The static client is hosted on Vercel; build it with
+# VITE_SERVER_URL=wss://<this service>.onrender.com
+services:
+  - type: web
+    name: last-pixel-server
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: LP_ORIGINS
+        value: https://game-rho-plum-80.vercel.app
